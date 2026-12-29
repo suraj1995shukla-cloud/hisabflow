@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HisabFlow 2027 — Freelancer &amp; Small Business Money Kit</title>
+<meta name="description" content="Track every rupee, overdue invoice & GST reserve in 1 automated Excel + Google Sheets dashboard. Built for Indian freelancers & small businesses. ₹299 one-time.">
+<meta property="og:title" content="HisabFlow 2027 — Freelancer & Small Business Money Kit">
+<meta property="og:description" content="7 automated tabs, GST & Non-GST A4 invoices, tax reserve planner & 12 English/Hinglish reminder scripts. ₹299 one-time.">
+<meta property="og:image" content="https://suraj1995shukla-cloud.github.io/hisabflow/og-cover.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f6f5;
+    --surface: #ffffff;
+    --ink: #102627;
+    --brand: #0f3d3e;
+    --brand-mid: #1c6b6e;
+    --brand-soft: #e5efee;
+    --accent: #b97a14;
+    --accent-hover: #9c650d;
+    --accent-soft: #fdf4e2;
+    --muted: #4d6163;
+    --border: #d0dcda;
+    --paid-bg: #dcfce7;
+    --paid-ink: #166534;
+    --pend-bg: #fef3c7;
+    --pend-ink: #92400e;
+    --over-bg: #fee2e2;
+    --over-ink: #991b1b;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: min(1120px, 100% - 2rem);
+    margin-inline: auto;
+  }
+
+  /* Compact top navigation */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.85rem;
+    gap: 1rem;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 1.12rem;
+    color: var(--brand);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-links a:not(.btn) {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .nav-links a:not(.btn):hover, .nav-links a:not(.btn):focus-visible { color: var(--brand); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.98rem;
+  }
+  .btn-primary:hover { background: #0a2b2c; color: #fff; }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.9rem 1.6rem;
+    font-size: 1.02rem;
+  }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-nav { padding: 0.52rem 0.95rem; font-size: 0.88rem; }
+
+  /* Hero */
+  .hero {
+    padding-block: clamp(2.4rem, 5vw, 4.2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+    gap: clamp(1.8rem, 4vw, 3.2rem);
+    align-items: start;
+  }
+  .badge-line {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: #7c4f08;
+    border: 1px solid #e6c687;
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1.1rem;
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 3.7vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 0 0 1.4rem;
+    color: var(--muted);
+    font-size: 1.06rem;
+    max-width: 52ch;
+  }
+  .hero-buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .price-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-now { font-size: 1.65rem; font-weight: 800; color: var(--brand); }
+  .price-was { font-size: 1rem; color: #718587; text-decoration: line-through; }
+  .trust-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .trust-list li::before {
+    content: "✓";
+    color: var(--paid-ink);
+    font-weight: 800;
+    margin-right: 0.35rem;
+  }
+
+  /* Interactive Workbook Preview */
+  .workbook {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(15, 61, 62, 0.09);
+  }
+  .wb-bar {
+    background: var(--brand);
+    color: #fff;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .wb-bar span { color: #b5d6d4; font-weight: 500; font-size: 0.78rem; }
+  .tablist {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: #eef3f2;
+    scrollbar-width: none;
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+  .tablist button {
+    position: relative;
+    flex: none;
+    border: 0;
+    background: transparent;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tablist button[aria-selected="true"] {
+    color: var(--brand);
+    background: var(--surface);
+  }
+  .tablist button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--brand);
+  }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .panel-inner { padding: 1.05rem; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    background: #fbfcfc;
+  }
+  .kpi.g { border-top-color: var(--paid-ink); }
+  .kpi.r { border-top-color: var(--over-ink); }
+  .kpi.a { border-top-color: var(--accent); }
+  .kpi-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+  .kpi-val {
+    font-size: 1.32rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    margin-top: 0.15rem;
+  }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+
+  .mini-chart {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    background: #fff;
+  }
+  .mini-chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    color: var(--brand);
+  }
+  .legend { display: flex; gap: 0.75rem; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  .chart-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    height: 92px;
+    align-items: end;
+    padding-inline: 0.6rem;
+  }
+  .m-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 0.25rem; }
+  .pair { display: flex; align-items: flex-end; gap: 5px; height: 70px; width: 100%; justify-content: center; }
+  .pair div { width: 22px; border-radius: 3px 3px 0 0; }
+  .b-in { background: var(--brand-mid); }
+  .b-ex { background: var(--accent); }
+  .m-col span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+  /* Responsive interactive table inside tabpanel */
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.82rem;
+  }
+  th, td {
+    padding: 0.58rem 0.65rem;
+    text-align: left;
+    border-bottom: 1px solid #e7eeec;
+    white-space: nowrap;
+  }
+  thead th {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+  tbody td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .pill {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .pill.Paid { background: var(--paid-bg); color: var(--paid-ink); }
+  .pill.Pending, .pill.Partial { background: var(--pend-bg); color: var(--pend-ink); }
+  .pill.Overdue { background: var(--over-bg); color: var(--over-ink); }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.7rem;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 0.28rem 0.7rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+
+  /* Tax simulator in tabpanel 3 */
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    background: #eef5ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sim-controls label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .sim-controls select, .sim-controls input[type="range"] { accent-color: #1d4ed8; font-family: inherit; }
+  .sim-rows { display: grid; gap: 0.4rem; font-size: 0.86rem; }
+  .sim-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.42rem 0.65rem;
+    border-radius: 6px;
+    background: #f8faf9;
+    font-variant-numeric: tabular-nums;
+  }
+  .sim-row.highlight {
+    background: var(--paid-bg);
+    color: var(--paid-ink);
+    font-weight: 800;
+    padding: 0.6rem 0.75rem;
+  }
+  .sim-row.reserve {
+    background: var(--accent-soft);
+    color: #7c4f08;
+    font-weight: 700;
+  }
+
+  /* Sections */
+  section.block { padding-block: clamp(2.6rem, 5vw, 4rem); }
+  section.alt { background: var(--surface); border-block: 1px solid var(--border); }
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .sec-lead {
+    margin: 0 0 1.8rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  /* Deliverables list */
+  .deliverables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+  }
+  .item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    background: var(--surface);
+  }
+  .item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.03rem;
+    color: var(--brand);
+  }
+  .item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+  /* Before vs After */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .col-box {
+    border-radius: var(--radius);
+    padding: 1.35rem;
+    border: 1px solid var(--border);
+  }
+  .col-box.before { background: #fbf4f4; border-color: #eccbcb; }
+  .col-box.after { background: #eff7f5; border-color: #b7d7d0; }
+  .col-box h3 { margin: 0 0 0.7rem; font-size: 1.05rem; }
+  .col-box ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  .col-box li { margin-bottom: 0.45rem; font-size: 0.95rem; }
+
+  /* Pricing Card */
+  .pricing-box {
+    background: var(--brand);
+    color: #fff;
+    border-radius: 16px;
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .pricing-box h2 { color: #fff; }
+  .pricing-box p { color: #cce0de; margin-top: 0; }
+  .included-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+  .included-ul li::before { content: "✓"; color: #f6c970; font-weight: 800; margin-right: 0.5rem; }
+  .price-panel {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .price-big { font-size: 2.8rem; font-weight: 800; color: #f6c970; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price-strike { color: #9fc2bf; text-decoration: line-through; margin-top: 0.35rem; font-size: 0.95rem; }
+  .price-panel .btn-accent { width: 100%; margin-top: 1.1rem; }
+  .small-note { font-size: 0.78rem; color: #bfd7d5; margin-top: 0.65rem; }
+
+  /* Accessible details accordion */
+  .accordion { max-width: 760px; }
+  .accordion details {
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.2rem;
+  }
+  .accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 0.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary::before {
+    content: "▸";
+    color: var(--brand);
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: rotate 0.18s ease;
+  }
+  .accordion details[open] > summary::before { rotate: 90deg; }
+  .accordion details p {
+    margin: 0 0 1rem 1.35rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  footer {
+    padding-block: 1.8rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .foot-in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.45rem;
+    max-width: 430px;
+    width: calc(100% - 2rem);
+    box-shadow: 0 24px 60px rgba(12, 47, 48, 0.28);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  dialog::backdrop { background: rgba(12, 47, 48, 0.62); }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .modal-head h3 { margin: 0; color: var(--brand); font-size: 1.18rem; }
+  .modal-x {
+    border: 0;
+    background: var(--brand-soft);
+    color: var(--brand);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8faf9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+  .qr-box img {
+    width: 184px;
+    height: 184px;
+    border-radius: 8px;
+    background: #fff;
+    padding: 4px;
+    border: 1px solid var(--border);
+  }
+  .qr-amt {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+  .upi-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: #eef5ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.5rem 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+  .upi-row code {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .copy-btn {
+    border: 0;
+    background: #1d4ed8;
+    color: #fff;
+    padding: 0.34rem 0.7rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-steps {
+    margin: 0 0 0.95rem;
+    padding-left: 1.15rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+  .modal-steps li { margin-bottom: 0.3rem; }
+  .modal-actions {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .modal-actions .btn { width: 100%; padding: 0.72rem 1rem; font-size: 0.94rem; }
+  .btn-outline {
+    background: transparent;
+    color: var(--brand);
+    border: 1.5px solid var(--brand);
+  }
+  .btn-outline:hover { background: var(--brand-soft); }
+  .modal-note {
+    text-align: center;
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-top: 0.65rem;
+  }
+
+  @media (max-width: 880px) {
+    .hero, .compare, .pricing-box { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+    .tablist button { padding: 0.65rem 0.72rem; font-size: 0.8rem; }
+    .kpi-val { font-size: 1.12rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">H</span> HisabFlow</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#inside">What’s inside</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-nav" href="#get-it">Get it for ₹299</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <span class="badge-line">India 2027 edition — Excel &amp; Google Sheets</span>
+      <h1>Know every rupee billed, pending, and safe to spend.</h1>
+      <p class="lead">Built for Indian freelancers, agencies, tutors, and online sellers tired of hunting for client payments across WhatsApp chats. Plug in your invoices and expenses—everything else updates itself.</p>
+      <div class="hero-buy">
+        <a class="btn btn-accent" href="#get-it">Download HisabFlow Kit</a>
+        <div class="price-tag">
+          <span class="price-now">₹299</span>
+          <span class="price-was">₹699</span>
+        </div>
+      </div>
+      <ul class="trust-list">
+        <li>One-time payment</li>
+        <li>Works in free Google Sheets</li>
+        <li>Instant digital delivery</li>
+      </ul>
+    </div>
+
+    <div class="workbook" aria-label="Interactive HisabFlow workbook preview">
+      <div class="wb-bar">
+        <span>HisabFlow-Money-Tracker-2027.xlsx</span>
+        <span>Live interactive preview</span>
+      </div>
+      <div class="tablist" role="tablist" aria-label="Workbook preview tabs">
+        <button type="button" role="tab" id="tab-dash" aria-selected="true" tabindex="0">Dashboard</button>
+        <button type="button" role="tab" id="tab-inv" aria-selected="false" tabindex="-1">Invoices Ledger</button>
+        <button type="button" role="tab" id="tab-tax" aria-selected="false" tabindex="-1">Tax Reserve</button>
+      </div>
+
+      <div role="tabpanel" id="panel-dash" aria-labelledby="tab-dash" tabindex="0">
+        <div class="panel-inner">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Total billed (incl. GST)</div>
+              <div class="kpi-val">₹1,73,000</div>
+              <div class="kpi-sub">10 sample invoices</div>
+            </div>
+            <div class="kpi g">
+              <div class="kpi-label">Cash collected</div>
+              <div class="kpi-val">₹1,20,080</div>
+              <div class="kpi-sub">69.4% collection rate</div>
+            </div>
+            <div class="kpi r">
+              <div class="kpi-label">Pending / overdue</div>
+              <div class="kpi-val">₹52,920</div>
+              <div class="kpi-sub">1 overdue • 3 open</div>
+            </div>
+            <div class="kpi a">
+              <div class="kpi-label">Safe-to-spend profit</div>
+              <div class="kpi-val" id="dash-safe">₹63,128</div>
+              <div class="kpi-sub">After GST, tax &amp; buffer</div>
+            </div>
+          </div>
+          <div class="mini-chart">
+            <div class="mini-chart-head">
+              <span>Collected vs expenses (Q1 2027 sample)</span>
+              <span class="legend"><span><i style="background:#1c6b6e"></i>Collected</span><span><i style="background:#b97a14"></i>Expenses</span></span>
+            </div>
+            <div class="chart-bars">
+              <div class="m-col"><div class="pair"><div class="b-in" style="height:68px" title="₹51,500"></div><div class="b-ex" style="height:21px" title="₹14,586"></div></div><span>Jan</span></div>
+              <div class="m-col"><div class="pair"><div class="b-in" style="height:46px" title="₹34,220"></div><div class="b-ex" style="height:12px" title="₹4,306"></div></div><span>Feb</span></div>
+              <div class="m-col"><div class="pair"><div class="b-in" style="height:46px" title="₹34,360"></div><div class="b-ex" style="height:8px" title="₹2,352"></div></div><span>Mar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-inv" aria-labelledby="tab-inv" hidden>
+        <div class="panel-inner">
+          <div class="filter-row" role="group" aria-label="Filter sample invoices">
+            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="Paid" aria-pressed="false">Paid</button>
+            <button type="button" class="filter-btn" data-filter="Pending" aria-pressed="false">Pending / Partial</button>
+            <button type="button" class="filter-btn" data-filter="Overdue" aria-pressed="false">Overdue</button>
+          </div>
+          <div tabindex="0" role="region" aria-label="Sample invoice table" class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Client</th><th>Project</th><th>Total</th><th>Balance</th><th>Status</th></tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-tax" aria-labelledby="tab-tax" hidden>
+        <div class="panel-inner">
+          <div class="sim-controls">
+            <label>GST registered?
+              <select id="sim-gst">
+                <option value="Yes" selected>Yes</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>Tax reserve: <strong id="sim-rate-label">10%</strong>
+              <input id="sim-rate" type="range" min="0" max="30" step="5" value="10">
+            </label>
+          </div>
+          <div class="sim-rows">
+            <div class="sim-row"><span>Cash collected (incl. GST)</span><span>₹1,20,080</span></div>
+            <div class="sim-row"><span>Output GST − Input GST credit</span><span id="sim-gst-out">₹19,926</span></div>
+            <div class="sim-row"><span>Est. profit before tax (ex-GST)</span><span>₹78,910</span></div>
+            <div class="sim-row reserve"><span>Move to Tax + GST reserve account</span><span id="sim-reserve">₹27,817</span></div>
+            <div class="sim-row highlight"><span>Safe-to-spend take-home profit</span><span id="sim-safe">₹63,128</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="inside">
+    <div class="wrap">
+      <h2>Everything inside one clean bundle</h2>
+      <p class="sec-lead">No bloated SaaS subscriptions or confusing accounting jargon. Download once, use for years on Excel or free Google Sheets.</p>
+      <div class="deliverables">
+        <article class="item">
+          <h3>Auto-updating Dashboard</h3>
+          <p>8 live KPIs, Jan–Dec 2027 cashflow summary, category totals, status counters, health benchmarks, and 2 built-in charts.</p>
+        </article>
+        <article class="item">
+          <h3>Invoices &amp; Income Ledger</h3>
+          <p>100 pre-built rows with dropdown statuses, auto GST calculation, Balance Due, Days Overdue counter, and color-coded alerts.</p>
+        </article>
+        <article class="item">
+          <h3>Expenses &amp; Input GST Log</h3>
+          <p>Track software, ads, travel, contractors, and packaging while flagging deductible expenses and Input Tax Credit automatically.</p>
+        </article>
+        <article class="item">
+          <h3>Tax &amp; GST Reserve Planner</h3>
+          <p>See Net GST payable, income tax reserve, emergency buffer, safe-to-spend profit, and key India filing dates on one sheet.</p>
+        </article>
+        <article class="item">
+          <h3>Printable GST &amp; Non-GST Invoices</h3>
+          <p>Two A4 invoice templates right inside the workbook—edit the blue fields and press Ctrl+P to export a crisp PDF.</p>
+        </article>
+        <article class="item">
+          <h3>12 Reminder Scripts + Setup PDF</h3>
+          <p>Copy-paste English and Hinglish WhatsApp/Email scripts for advances, due-date nudges, overdue notices, and review asks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Why stop tracking payments in chats</h2>
+      <div class="compare">
+        <div class="col-box before">
+          <h3>Before HisabFlow</h3>
+          <ul>
+            <li>“Did that client pay the balance?” — scrolling 200 WhatsApp messages</li>
+            <li>Spending GST or tax money by mistake before filing season</li>
+            <li>Paying ₹500–₹1,200/month for invoicing software you barely use</li>
+            <li>Awkwardly guessing what to type when a client is 10 days late</li>
+          </ul>
+        </div>
+        <div class="col-box after">
+          <h3>With HisabFlow 2027</h3>
+          <ul>
+            <li>Open Dashboard and spot overdue invoices in red in 1 second</li>
+            <li>Know your safe-to-spend take-home profit every single Friday</li>
+            <li>Send professional GST or Non-GST PDF invoices at zero monthly cost</li>
+            <li>Paste the right polite or firm WhatsApp script and get paid faster</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="get-it">
+    <div class="wrap">
+      <div class="pricing-box">
+        <div>
+          <h2>Launch offer — own it for life</h2>
+          <p>Built specifically for Indian freelancers, studios, tutors, photographers, and Instagram/online sellers. Less than one coffee meeting—no recurring charges.</p>
+          <ul class="included-ul">
+            <li>HisabFlow-Money-Tracker-2027.xlsx (7 automated tabs)</li>
+            <li>HisabFlow-Quick-Setup-Guide.pdf (5-minute walkthrough)</li>
+            <li>HisabFlow-Reminder-Scripts.pdf (12 English + Hinglish scripts)</li>
+            <li>Lifetime use on Excel &amp; Google Sheets</li>
+          </ul>
+        </div>
+        <div class="price-panel">
+          <div class="price-big">₹299</div>
+          <div class="price-strike">Regular price ₹699</div>
+          <button type="button" class="btn btn-accent" id="buy-btn">Pay ₹299 via UPI</button>
+          <div class="small-note">Instant delivery via Instagram DM (@hisabflow2027)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <section class="accordion" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>Do I need to know Excel formulas?</summary>
+          <p>No. Every editable input is shaded light blue with blue text. All totals, GST calculations, charts, overdue counters, and reserves run automatically.</p>
+        </details>
+        <details>
+          <summary>Does it work on free Google Sheets?</summary>
+          <p>Yes. Upload the included <code>.xlsx</code> file to sheets.google.com via File → Import → Upload and start using it in under a minute on desktop or mobile.</p>
+        </details>
+        <details>
+          <summary>What if I’m not GST registered yet?</summary>
+          <p>Works smoothly either way. Pick <code>0%</code> GST on your ledger rows, flip “GST registered?” to <code>No</code> on the reserve planner, and use the Non-GST Invoice tab.</p>
+        </details>
+        <details>
+          <summary>How will I receive the files after paying via UPI?</summary>
+          <p>Scan the QR or pay ₹299 to <code>hisabflow@ptyes</code>, take a screenshot, and DM it to <a href="https://instagram.com/hisabflow2027" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;">@hisabflow2027</a> on Instagram. We’ll reply with your full download bundle right away.</p>
+        </details>
+        <details>
+          <summary>Is this a subscription or one-time payment?</summary>
+          <p>One-time payment of ₹299. You keep the files forever and can reuse them every financial year.</p>
+        </details>
+        <details>
+          <summary>Does this replace a Chartered Accountant?</summary>
+          <p>No. HisabFlow keeps your invoices, expenses, and cash reserves organized year-round so filing season with your CA takes minutes instead of days.</p>
+        </details>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>HisabFlow 2027 Edition • <a href="https://instagram.com/hisabflow2027" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-decoration:none;">@hisabflow2027</a></span>
+    <span>Disclaimer: Planning &amp; tracking template, not tax or legal advice.</span>
+  </div>
+</footer>
+
+<dialog id="checkout-modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <h3 id="modal-title">Pay ₹299 via UPI</h3>
+    <button type="button" class="modal-x" id="close-modal" aria-label="Close payment modal">×</button>
+  </div>
+  <div class="qr-box">
+    <img src="upi-qr.png" alt="UPI QR Code to pay ₹299 to hisabflow@ptyes">
+    <div class="qr-amt">Amount: ₹299 (one-time)</div>
+  </div>
+  <div class="upi-row">
+    <code id="upi-id-text">hisabflow@ptyes</code>
+    <button type="button" class="copy-btn" id="copy-upi-btn">Copy UPI ID</button>
+  </div>
+  <ol class="modal-steps">
+    <li>Scan the QR above or tap <strong>Open UPI App</strong> (GPay / PhonePe / Paytm).</li>
+    <li>Complete payment of <strong>₹299</strong> and take a screenshot.</li>
+    <li>DM the screenshot on Instagram to <strong>@hisabflow2027</strong> for your download link.</li>
+  </ol>
+  <div class="modal-actions">
+    <a class="btn btn-accent" href="upi://pay?pa=hisabflow@ptyes&pn=HisabFlow&am=299&cu=INR&tn=HisabFlow%202027%20Kit">Open UPI App — Pay ₹299</a>
+    <a class="btn btn-outline" href="https://instagram.com/hisabflow2027" target="_blank" rel="noopener">DM Screenshot on @hisabflow2027</a>
+  </div>
+  <div class="modal-note">Want a free sample first? DM “SHEET” on @hisabflow2027.</div>
+</dialog>
+
+<script>
+  // Optional: Paste a Cosmofeed / Topmate auto-checkout URL later to bypass the UPI modal
+  const CHECKOUT_URL = "";
+
+  // Tabs logic (keyboard accessible)
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function selectTab(targetTab) {
+    for (const tab of tabs) {
+      const active = tab === targetTab;
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+      const panel = document.querySelector(`[aria-labelledby="${tab.id}"]`);
+      if (panel) {
+        panel.hidden = !active;
+        if (active) panel.setAttribute("tabindex", "0");
+        else panel.removeAttribute("tabindex");
+      }
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", e => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) {
+        e.preventDefault();
+        selectTab(next);
+        next.focus();
+      }
+    });
+  });
+
+  // Sample invoices preview with interactive filter
+  const sampleRows = [
+    { client: "Arjun Dental Care", proj: "Website Redesign", total: "₹29,500", bal: "₹0", status: "Paid" },
+    { client: "Rohan Fitness Hub", proj: "Landing + Booking", total: "₹21,240", bal: "₹11,240", status: "Partial" },
+    { client: "Mehta Packaging", proj: "Catalog PDF", total: "₹11,210", bal: "₹11,210", status: "Overdue" },
+    { client: "Neha Coaching", proj: "Monthly Retainer", total: "₹17,700", bal: "₹0", status: "Paid" },
+    { client: "Vikas Real Estate", proj: "Meta Ads Set", total: "₹11,000", bal: "₹11,000", status: "Pending" },
+  ];
+  const tbody = document.getElementById("inv-tbody");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  function renderRows(filter) {
+    const filtered = sampleRows.filter(r => {
+      if (filter === "All") return true;
+      if (filter === "Pending") return r.status === "Pending" || r.status === "Partial";
+      return r.status === filter;
+    });
+    tbody.innerHTML = filtered.map(r => `
+      <tr>
+        <th>${r.client}</th>
+        <td>${r.proj}</td>
+        <td class="num">${r.total}</td>
+        <td class="num">${r.bal}</td>
+        <td><span class="pill ${r.status}">${r.status}</span></td>
+      </tr>
+    `).join("");
+  }
+  renderRows("All");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderRows(btn.dataset.filter);
+    });
+  });
+
+  // Live Tax & GST reserve simulator matching Excel workbook sample math
+  const gstSelect = document.getElementById("sim-gst");
+  const rateSlider = document.getElementById("sim-rate");
+  const fmtINR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  function updateSim() {
+    const gstOn = gstSelect.value === "Yes";
+    const taxPct = Number(rateSlider.value) / 100;
+    const netGst = gstOn ? 19926 : 0; // ₹22,000 output - ₹2,074 input
+    const profitBeforeTax = 78910;    // ₹1,20,080 - ₹22,000 - ₹19,170
+    const taxReserve = profitBeforeTax * taxPct;
+    const buffer = profitBeforeTax * 0.10;
+    const safeSpend = Math.max(0, profitBeforeTax - taxReserve - buffer);
+    document.getElementById("sim-rate-label").textContent = `${rateSlider.value}%`;
+    document.getElementById("sim-gst-out").textContent = fmtINR(netGst);
+    document.getElementById("sim-reserve").textContent = fmtINR(netGst + taxReserve);
+    document.getElementById("sim-safe").textContent = fmtINR(safeSpend);
+    document.getElementById("dash-safe").textContent = fmtINR(safeSpend);
+  }
+  gstSelect.addEventListener("change", updateSim);
+  rateSlider.addEventListener("input", updateSim);
+
+  // Buy button & UPI copy handler
+  const modal = document.getElementById("checkout-modal");
+  document.getElementById("buy-btn").addEventListener("click", () => {
+    if (CHECKOUT_URL) {
+      window.location.href = CHECKOUT_URL;
+    } else {
+      modal.showModal();
+    }
+  });
+  document.getElementById("close-modal").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", e => {
+    const rect = modal.getBoundingClientRect();
+    const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+    if (!inside) modal.close();
+  });
+
+  const copyBtn = document.getElementById("copy-upi-btn");
+  copyBtn.addEventListener("click", async () => {
+    const upi = document.getElementById("upi-id-text").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(upi);
+      copyBtn.textContent = "Copied!";
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = upi;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      copyBtn.textContent = "Copied!";
+    }
+    setTimeout(() => { copyBtn.textContent = "Copy UPI ID"; }, 2200);
+  });
+</script>
+</body>
+</html>
